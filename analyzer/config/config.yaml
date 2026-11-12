@@ -1,0 +1,140 @@
+models:
+  ALVQ-Discolored-Plants-CUDA:
+    model_type: segmentation
+    # Depends on the compiled digiagro CUDA extension (built from third_party/rug)
+    requires_digiagro: true
+    handler: analyzer.interfaces.handlers.segmentation.alvq_discolored_plants_cuda.SegmentationALVQDiscoloredPlantsHandlerCUDA
+    dynamic_options:
+      filter_segmentation:
+        value: 0
+        minimum: 0
+        maximum: 1
+        step: 1
+      invert_segmentation:
+        value: 1
+        minimum: 0
+        maximum: 1
+        step: 1
+      hue_range_begin:
+        value: 0.15
+        minimum: 0
+        maximum: 1
+        step: 0.01
+      hue_range_end:
+        value: 0.20
+        minimum: 0
+        maximum: 1
+        step: 0.01
+      threshold:
+        value: 0.5
+        minimum: 0
+        maximum: 1
+        step: 0.01
+      image_quality:
+        value: 100
+        minimum: 1
+        maximum: 100
+        step: 1
+      min_area:
+        value: 500
+        minimum: 0
+        maximum: 10000
+        step: 1
+    weights_file: models/architectures/alvq/pix-classifier-alvq-2026-05-04.pt
+  ALVQ-Plants-CUDA:
+    model_type: segmentation
+    requires_digiagro: true
+    handler: analyzer.interfaces.handlers.segmentation.alvq_plants_cuda.SegmentationALVQPlantsHandlerCUDA
+    dynamic_options:
+      filter_segmentation:
+        value: 0
+        minimum: 0
+        maximum: 1
+        step: 1
+      invert_segmentation:
+        value: 1
+        minimum: 0
+        maximum: 1
+        step: 1
+      threshold:
+        value: 0.1
+        minimum: 0
+        maximum: 1
+        step: 0.01
+      image_quality:
+        value: 100
+        minimum: 1
+        maximum: 100
+        step: 1
+      min_area:
+        value: 500
+        minimum: 0
+        maximum: 10000
+        step: 1
+    weights_file: models/architectures/alvq/pix-classifier-alvq-2026-05-04.pt
+  ALVQ-Plant-Stats-CUDA:
+    model_type: segmentation
+    requires_digiagro: true
+    handler: analyzer.interfaces.handlers.segmentation.alvq_plant_stats_cuda.SegmentationALVQPlantStatsHandlerCUDA
+    dynamic_options:
+      threshold:
+        value: 0.25
+        minimum: 0
+        maximum: 1
+        step: 0.01
+      min_area:
+        value: 500
+        minimum: 0
+        maximum: 10000
+        step: 10
+      outline_thickness:
+        value: 4
+        minimum: 1
+        maximum: 20
+        step: 1
+      image_quality:
+        value: 100
+        minimum: 1
+        maximum: 100
+        step: 1
+    weights_file: models/architectures/alvq/pix-classifier-alvq-2026-05-04.pt
+  ALVQ-Discolored-Plants-CPU:
+    model_type: segmentation
+    handler: analyzer.interfaces.handlers.segmentation.alvq_discolored_plants_cpu.SegmentationALVQDiscoloredPlantsCPU
+    dynamic_options:
+      filter_segmentation:
+        value: 0
+        minimum: 0
+        maximum: 1
+        step: 1
+      invert_segmentation:
+        value: 1
+        minimum: 0
+        maximum: 1
+        step: 1
+      hue_range_begin:
+        value: 0.15
+        minimum: 0
+        maximum: 1
+        step: 0.01
+      hue_range_end:
+        value: 0.20
+        minimum: 0
+        maximum: 1
+        step: 0.01
+      threshold:
+        value: 0.5
+        minimum: 0
+        maximum: 1
+        step: 0.01
+      image_quality:
+        value: 100
+        minimum: 1
+        maximum: 100
+        step: 1
+      min_area:
+        value: 500
+        minimum: 1
+        maximum: 100000
+        step: 1
+    weights_file: models/architectures/alvq/pix-classifier-alvq-2026-05-04.pt

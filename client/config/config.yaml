@@ -1,0 +1,21 @@
+# Ready-made field + model combinations for the Template dropdown. A template
+# only shows up when its dataset is configured in
+# datasetprovider/config/config.yaml (most datasets have to be downloaded
+# first) and its model can run on this computer (the CUDA models need an
+# NVIDIA GPU).
+templates:
+  Potato-Sample-Plants:
+    dataset: Croptimal-Potato-Sample
+    model: ALVQ-Plants-CUDA
+  Potato-Sample-Plants-CPU:
+    dataset: Croptimal-Potato-Sample
+    model: ALVQ-Discolored-Plants-CPU
+  Lettuce-Plant-Statistics:
+    dataset: Track32-Lettuce
+    model: ALVQ-Plant-Stats-CUDA
+  Beetroot-Plants-17-July:
+    dataset: Beetroot-Map-17-July-2024
+    model: ALVQ-Plants-CUDA
+  Beetroot-Plants-24-September:
+    dataset: Beetroot-Map-24-September-2024
+    model: ALVQ-Plants-CUDA

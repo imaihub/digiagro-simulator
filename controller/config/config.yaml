@@ -1,0 +1,49 @@
+screen:
+  width: 1920
+  height: 1080
+target_margin: 200
+relative_setpoint_multiplier: 200
+max_height: 50
+PID_controller:
+  freemode:
+    x:
+      Kp: 8.0
+      Ki: 8.0
+      Kd: 0.0
+      max_integral_error: 500
+      drag: 10
+      min_velocity: 0
+      max_velocity: 500
+    y:
+      Kp: 8.0
+      Ki: 8.0
+      Kd: 0.0
+      max_integral_error: 500
+      drag: 10
+      min_velocity: 0
+      max_velocity: 500
+  waypoint:
+    x:
+      Kp: 8.0
+      Ki: 8.0
+      Kd: 0.0
+      max_integral_error: 500
+      drag: 10
+      min_velocity: 0
+      max_velocity: 500
+    y:
+      Kp: 8.0
+      Ki: 8.0
+      Kd: 0.0
+      max_integral_error: 500
+      drag: 10
+      min_velocity: 0
+      max_velocity: 500
+  z:
+    Kp: 0.5
+    Ki: 0.5
+    Kd: 0.0
+    max_integral_error: 50
+    drag: 1
+    min_velocity: 0
+    max_velocity: 50

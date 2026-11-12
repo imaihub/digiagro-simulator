@@ -1,0 +1,134 @@
+parameters:
+  camera:
+    FOV:
+      min: 0
+      max: 180
+      step: 1
+      default: 60
+
+    focal_length:
+      min: 1
+      max: 150
+      step: 1
+      default: 21
+
+    sensor_width_metric:
+      min: 1
+      max: 100
+      step: 1
+      default: 24
+
+    sensor_height_metric:
+      min: 1
+      max: 100
+      step: 1
+      default: 24
+
+    sensor_width_pixels:
+      min: 800
+      max: 10000
+      step: 1
+      default: 800
+
+    sensor_height_pixels:
+      min: 800
+      max: 10000
+      step: 1
+      default: 800
+
+    # How many snapshot images per second are auto-saved to disk during a
+    # running simulation (not the live camera/view frame rate). -1 pauses
+    # saving. Named explicitly as a rate (images/sec, not seconds/image) since
+    # that's what the backend (Controller.trigger_rate, in Hz) expects.
+    images_per_second:
+      min: -1
+      max: 30
+      step: 0.05
+      default: 0.1
+
+  general:
+    height:
+      min: 0.1
+      max: 30
+      step: 0.01
+      default: 3
+
+    speed:
+      min: 50
+      max: 20000
+      step: 50
+      default: 500
+
+  PID:
+    Kp_x:
+      min: 0.00001
+      max: 200
+      step: 0.000001
+      default: 8
+
+    Ki_x:
+      min: 0.0001
+      max: 200
+      step: 0.000001
+      default: 8
+
+    Kd_x:
+      min: 0
+      max: 100
+      step: 0.01
+      default: 0
+
+    Kp_y:
+      min: 0.0001
+      max: 200
+      step: 0.0001
+      #    default: 0.1
+      default: 8
+
+    Ki_y:
+      min: 0.00001
+      max: 200
+      step: 0.00001
+      default: 8
+    #    default: 0.4
+
+    Kd_y:
+      min: 0
+      max: 100
+      step: 0.01
+      default: 0
+
+    Kp_z:
+      min: 0.0001
+      max: 50
+      step: 0.01
+      default: 20
+
+    Ki_z:
+      min: 0.000001
+      max: 50
+      step: 0.000001
+      default: 10
+
+    Kd_z:
+      min: 0
+      max: 10
+      step: 0.000001
+      default: 0
+
+    drag_x:
+      min: 0.001
+      max: 10
+      step: 0.001
+      default: 10
+    drag_y:
+      min: 0.001
+      max: 10
+      step: 0.001
+      default: 10
+
+    drag_z:
+      min: 0.1
+      max: 10
+      step: 0.01
+      default: 10

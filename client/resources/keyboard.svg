@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg fill="#231F20" version="1.0" xmlns="http://www.w3.org/2000/svg"
+     width="800px" height="800px" viewBox="0 0 64 64" enable-background="new 0 0 64 64" xml:space="preserve">
+<path d="M58,12H6c-2.211,0-4,1.789-4,4v32c0,2.211,1.789,4,4,4h52c2.211,0,4-1.789,4-4V16C62,13.789,60.211,12,58,12z
+    M58,48H6V16h52V48z"/>
+<rect x="10" y="20" width="6" height="6"/>
+<rect x="20" y="20" width="6" height="6"/>
+<rect x="30" y="20" width="6" height="6"/>
+<rect x="40" y="20" width="6" height="6"/>
+<rect x="50" y="20" width="4" height="6"/>
+<rect x="10" y="30" width="6" height="6"/>
+<rect x="20" y="30" width="6" height="6"/>
+<rect x="30" y="30" width="6" height="6"/>
+<rect x="40" y="30" width="6" height="6"/>
+<rect x="50" y="30" width="4" height="6"/>
+<rect x="10" y="40" width="34" height="4"/>
+<rect x="48" y="40" width="6" height="4"/>
+</svg>

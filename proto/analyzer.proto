@@ -1,0 +1,181 @@
+syntax = "proto3";
+
+package analyzer;
+
+service AnalyzerServer {
+
+
+    // Performs either object detection or segmentation based on the current config in Analyzer
+    rpc Predict (PredictRequest) returns (PredictResponse);
+
+    // Gets information about the currently loaded model
+    rpc GetModelInfo (Empty) returns (GetModelInfoResponse);
+
+    // Change the model with the inference type and model name
+    rpc ChangeModel (ChangeModelRequest) returns (ConfirmationResponse);
+
+    // Get all available models
+    rpc GetModelOptions (Empty) returns (ModelOptionsResponse);
+
+    // Get Image Quality
+    rpc GetImageQuality (Empty) returns (GetImageQualityResponse);
+
+    // Change Image Quality
+    rpc ChangeImageQuality (ChangeImageQualityRequest) returns (ConfirmationResponse);
+
+    // Change the model with the inference type and model name
+    rpc SetModel (SetModelRequest) returns (GetParameterOptionsResponse);
+
+    // Get all available parameters
+    rpc GetParameterOptions (Empty) returns (GetParameterOptionsResponse);
+
+    // Get parameter value of the model
+    rpc GetParameter (GetParameterRequest) returns (GetParameterResponse);
+
+    // Set parameter value
+    rpc SetParameter (SetParameterRequest) returns (ConfirmationResponse);
+}
+
+message SetModelRequest {
+    string model = 1;
+}
+
+message GetParameterOptionsResponse {
+    repeated ParameterOption options = 1;
+    string model_type = 2;
+}
+
+message GetModelOptionsResponse {
+    repeated string models = 1;
+}
+message ParameterOption {
+    string parameter = 1;
+    float minimum = 2;
+    float maximum = 3;
+    float step = 4;
+    float value = 5;
+}
+
+message SetImageQualityRequest {
+    int32 quality = 1;
+}
+
+message SetParameterRequest {
+    string key = 1;
+    string value = 2;
+}
+
+message GetParameterRequest {
+    string key = 1;
+}
+
+message GetParameterResponse {
+    string value = 1;
+}
+
+message Empty {}
+
+
+message ChangeImageQualityRequest {
+    int32 quality = 1;
+}
+
+message GetImageQualityResponse {
+    int32 quality = 1;
+}
+
+message ChangeThresholdRequest {
+    float threshold = 1;
+}
+
+message GetThresholdResponse {
+    float threshold = 1;
+}
+
+message ChangeMinAreaRequest {
+    int32 min_area = 1;
+}
+
+message GetMinAreaResponse {
+    int32 min_area = 1;
+}
+
+message ChangeDownscaleFactorRequest {
+    int32 scale_factor = 1;
+}
+
+message GetDownscaleFactorResponse {
+    int32 scale_factor = 1;
+}
+
+message ReloadModelRequest {
+    string template = 1;
+}
+
+message ConfirmationResponse {
+    int32 status = 1; // 200 for OK, 500 for error, etc.
+}
+
+message GetModelInfoResponse {
+    string model_name = 1;
+}
+
+// Handle to a frame living in a POSIX shared-memory segment, used instead of `image_data`
+// when producer and consumer are on the same machine, to avoid encoding/copying the frame.
+message FrameHandle {
+    string shm_name = 1;
+    int32 height = 2;
+    int32 width = 3;
+    int32 channels = 4;
+}
+
+message PredictionSegmentationResponse {
+    bytes image_data = 1;
+    string model_name = 2;
+    FrameHandle shm_handle = 3;
+}
+
+message ObjectDetectionPrediction {
+    float x1 = 1;
+    float y1 = 2;
+    float x2 = 3;
+    float y2 = 4;
+    float confidence = 5;
+    string class_name = 6;
+}
+
+message PredictionBoundingBoxesCommandResponse {
+    repeated ObjectDetectionPrediction predictions = 1;
+    string model_name = 2;
+}
+
+message ChangeModelRequest {
+    string model = 1;
+}
+
+message ModelOptionsResponse {
+    repeated string models = 1;
+    string active = 2;
+}
+
+message PredictRequest {
+    bytes image_data = 1;
+
+    // Optional params, used if applicable
+    int32 resolution_width = 2;
+    int32 resolution_height = 3;
+    float box_threshold = 4;
+    bool convert_to_bb = 5;
+
+    FrameHandle shm_handle = 6;
+}
+
+message PredictResponse {
+    string model_name = 1;
+    string model_type = 2;
+
+    oneof result {
+        PredictionSegmentationResponse segmentation = 3;
+        PredictionBoundingBoxesCommandResponse detection = 4;
+    }
+}

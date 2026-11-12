@@ -1,0 +1,39 @@
+.idea/
+.pytest_cache/
+dataset/
+boxes/
+output/
+logs/
+__pycache__/
+.ipynb_checkpoints/
+tmp/
+notebooks/
+*.log
+*.ckpt
+*.pyc
+*.jpg
+*.pth
+*.pt
+*.JPG
+*.PNG
+*.png
+*.xml
+datasetprovider/Datasets
+# Builds of third_party/rug, made on each machine by setup_linux.sh /
+# setup_windows.ps1 (or third_party/rug/build.sh / build.ps1)
+analyzer/models/architectures/alvq/*.so
+analyzer/models/architectures/alvq/*.pyd
+analyzer/models/architectures/alvq/*.dll
+tools/
+.services.pid
+
+# The bundled sample dataset ships its photos; its caches are built locally.
+!datasetprovider/sample_datasets/**/*.jpg
+datasetprovider/sample_datasets/**/dataset.bin
+datasetprovider/sample_datasets/**/*.partial
+
+# gRPC/protobuf files generated from proto/*.proto by create_grpc_files.py
+# (the setup and start scripts run it).
+*_pb2.py
+*_pb2_grpc.py
+*_pb2.pyi

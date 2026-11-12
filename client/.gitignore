@@ -1,0 +1,21 @@
+.idea/
+dataset/
+boxes/
+output/
+logs/
+__pycache__/
+.ipynb_checkpoints/
+notebooks/
+*.log
+*.ckpt
+*.pyc
+*.jpg
+*.pth
+*.pt
+*.JPG
+*.PNG
+*.png
+*.xml
+
+# Actual tracked GUI asset, not a generated/dataset image.
+!resources/keyboard_controls.png

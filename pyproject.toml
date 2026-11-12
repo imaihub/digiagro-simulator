@@ -1,0 +1,61 @@
+[project]
+name = "drone-simulator"
+version = "0.1.0"
+description = "Drone Simulator"
+readme = "README.md"
+requires-python = ">=3.11.12"
+dependencies = [
+    "grpcio",
+    "grpcio-tools",
+    "imagecodecs",
+    "numpy",
+    "opencv-python",
+    "opencv-python-headless==5.0.0.93",
+    "pillow",
+    "protobuf",
+    "psutil",
+    "pygame",
+    "pyqt6",
+    "pyqtgraph>=0.14.0",
+    "pytest>=9.2.0",
+    "pyyaml",
+    "rasterio",
+    "ruamel-yaml>=0.19",
+    "torch==2.15.0",
+    "torchvision",
+    "tqdm",
+]
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+torchvision = { index = "pytorch" }
+torchaudio = { index = "pytorch" }
+
+[dependency-groups]
+dev = [
+    "debugpy>=1.8.22",
+    "pytest>=8.0.0",
+    "pytest-timeout>=2.3.0",
+    "yapf>=0.43.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "unit: fast, isolated tests with no real network, process, or filesystem I/O",
+    "integration: tests that exercise a real in-process gRPC server/client pair",
+    "system: tests that spawn real component subprocesses end-to-end (slow)",
+]
+# System tests spawn real subprocesses (loading torch/PyQt6/etc.) and are slow;
+# run them explicitly with `pytest -m system` or `pytest tests/system`. Everything
+# else (`pytest`, with no args) stays fast enough to run on every change.
+addopts = "-m 'not system'"

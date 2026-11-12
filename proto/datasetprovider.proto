@@ -1,0 +1,236 @@
+syntax = "proto3";
+
+package datasetprovider;
+
+service DatasetProviderServer {
+
+
+    // Return a cropped image at the specified resolution
+    rpc GetImageBytes (GetImageRequest) returns (ImageResponse);
+
+    // Return the minimap image (downscaled overview)
+    rpc GetMinimap (Empty) returns (GetMinimapResponse);
+
+    // Return the full dataset dimensions
+    rpc GetDatasetBounds (Empty) returns (DatasetBoundsResponse);
+
+    // Reload a dataset using a template path
+    rpc ChangeDataset (ChangeDatasetRequest) returns (ConfirmationResponse);
+
+    // Get dataset options
+    rpc GetDatasetOptions (Empty) returns (DatasetOptionsResponse);
+
+    // Register a new dataset, building/verifying it (streaming progress).
+    rpc AddDataset (AddDatasetRequest) returns (stream AddDatasetProgress);
+
+    // Remove a dataset's config entry.
+    rpc RemoveDataset (RemoveDatasetRequest) returns (ConfirmationResponse);
+
+    // Edit an existing dataset's config entry, rebuilding only if the path changed.
+    rpc UpdateDataset (UpdateDatasetRequest) returns (stream AddDatasetProgress);
+
+    // Return a dataset's config entry without loading it.
+    rpc GetDatasetDetails (GetDatasetDetailsRequest) returns (GetDatasetDetailsResponse);
+
+    // Return basic metadata (e.g., name and creator)
+    rpc GetDatasetInfo (Empty) returns (GetDatasetInfoResponse);
+
+    // Return lon, lat coordinates
+    rpc GetCoordinates (GetCoordinatesRequest) returns (GetCoordinatesResponse);
+
+    // Get Image Quality
+    rpc GetImageQuality (Empty) returns (GetImageQualityResponse);
+
+    // Change Image Quality
+    rpc ChangeImageQuality (ChangeImageQualityRequest) returns (ConfirmationResponse);
+
+    // Get all available blur effects, their ranges, and current values
+    rpc GetBlurOptions (Empty) returns (GetBlurOptionsResponse);
+
+    // Set one blur effect's amount
+    rpc SetBlurParameter (SetParameterRequest) returns (ConfirmationResponse);
+
+    rpc SaveImage (SaveImageRequest) returns (SaveImageResponse);
+}
+
+message SaveImageRequest {
+    string folder_name = 1;
+}
+message SaveImageResponse {
+    string image_path = 1;
+    string processed_image_path = 2;
+}
+
+message GetBlurOptionsResponse {
+    repeated ParameterOption options = 1;
+}
+
+message ParameterOption {
+    string parameter = 1;
+    float minimum = 2;
+    float maximum = 3;
+    float step = 4;
+    float value = 5;
+}
+
+message SetParameterRequest {
+    string key = 1;
+    string value = 2;
+}
+
+// Simple request/response for empty calls
+message Empty {}
+
+
+message ChangeImageQualityRequest {
+    int32 quality = 1;
+}
+
+message GetImageQualityResponse {
+    int32 quality = 1;
+}
+
+message GetCoordinatesRequest {
+    float x = 1;
+    float y = 2;
+}
+
+message GetCoordinatesResponse {
+    string lon = 1;
+    string lat = 2;
+}
+
+message ChangeDatasetRequest {
+    string dataset = 1;
+}
+
+message ConfirmationResponse {
+    int32 status = 1;
+}
+
+message GetImageRequest {
+    int32 current_x = 1;
+    int32 current_y = 2;
+    int32 pixel_width = 3;
+    int32 pixel_height = 4;
+    int32 x_start = 5;
+    int32 y_start = 6;
+    int32 x_end = 7;
+    int32 y_end = 8;
+    float velocity_x = 9;
+    float velocity_y = 10;
+    float velocity_z = 11;
+    int32 resize_width = 12;
+    int32 resize_height = 13;
+}
+
+// Handle to a frame living in a POSIX shared-memory segment, used instead of `image_data`
+// when producer and consumer are on the same machine, to avoid encoding/copying the frame.
+message FrameHandle {
+    string shm_name = 1;
+    int32 height = 2;
+    int32 width = 3;
+    int32 channels = 4;
+}
+
+message ImageResponse {
+    bytes image_data = 1; // JPEG/PNG encoded image
+    FrameHandle shm_handle = 2;
+}
+
+message GetMinimapResponse {
+    bytes image_data = 1; // JPEG/PNG encoded image
+    int32 bound_x = 2;
+    int32 bound_y = 3;
+}
+
+message DatasetOptionsResponse {
+    repeated string templates = 1;
+    string active = 2;
+}
+
+message DatasetBoundsResponse {
+    int32 width = 1;
+    int32 height = 2;
+}
+
+// Camera fields are optional; sensor_width/height pairs (pixels and metric)
+// must each be given together or both omitted.
+message AddDatasetRequest {
+    string key = 1;
+    string path = 2;
+    string creator = 3;
+    string data_type = 4; // "basic" or "geotiff".
+    optional float fov = 5;
+    optional float focal_length = 6;
+    optional float sensor_width_metric = 7;
+    optional float sensor_height_metric = 8;
+    optional float sensor_width_pixels = 9;
+    optional float sensor_height_pixels = 10;
+    optional float height = 11;
+}
+
+message AddDatasetProgress {
+    string stage = 1; // e.g. "building", "verifying", "done".
+    int32 current = 2;
+    int32 total = 3;
+    bool done = 4;
+    bool success = 5;
+    string error_message = 6;
+    int32 image_count = 7; // Only set on a successful final (done) message.
+    int32 bound_width = 8;
+    int32 bound_height = 9;
+}
+
+message RemoveDatasetRequest {
+    string key = 1;
+}
+
+message UpdateDatasetRequest {
+    string key = 1;
+    string path = 2;
+    string creator = 3;
+    string data_type = 4;
+    optional float fov = 5;
+    optional float focal_length = 6;
+    optional float sensor_width_metric = 7;
+    optional float sensor_height_metric = 8;
+    optional float sensor_width_pixels = 9;
+    optional float sensor_height_pixels = 10;
+    optional float height = 11;
+    // New key to rename the dataset to; empty keeps `key`.
+    string new_key = 12;
+}
+
+message GetDatasetDetailsRequest {
+    string key = 1;
+}
+
+message GetDatasetDetailsResponse {
+    string path = 1;
+    string creator = 2;
+    string data_type = 3; // "basic" or "geotiff".
+    optional float fov = 4;
+    optional float focal_length = 5;
+    optional float sensor_width_metric = 6;
+    optional float sensor_height_metric = 7;
+    optional float sensor_width_pixels = 8;
+    optional float sensor_height_pixels = 9;
+    optional float height = 10;
+}
+
+message GetDatasetInfoResponse {
+    string name = 1;
+    string creator = 2;
+    float fov = 3;
+    float focal_length = 4;
+    float sensor_width_metric = 5;
+    float sensor_height_metric = 6;
+    float sensor_width_pixels = 7;
+    float sensor_height_pixels = 8;
+    float height = 9;
+    // Real-world meters per dataset pixel, only known for georeferenced
+    // (GeoTIFF) datasets with a projected/metric CRS. 0 means unknown.
+    float meters_per_pixel_x = 10;
+    float meters_per_pixel_y = 11;
+}
